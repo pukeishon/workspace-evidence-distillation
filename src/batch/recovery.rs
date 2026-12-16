@@ -451,7 +451,7 @@ pub fn retirement_check(
     // Inventory and recoverability checks may outlast an otherwise fresh review.
     dependency_review.verify_freshness()?;
     Ok(
-        json!({"status":"PRESERVATION_GATE_PASS","id":id,"snapshot":r.snapshot,"receipt_sha256":pin,"config_sha256":config,"dependency_review_sha256":review_pin,"static_references_verified":references,"exact_records_verified":exact,"size_exception":r.size_exception}),
+        json!({"status":"PRESERVATION_GATE_PASS","id":id,"snapshot":r.snapshot,"receipt_sha256":pin,"config_sha256":config,"dependency_review_sha256":review_pin,"reviewed_at_unix_seconds":dependency_review.reviewed_at_unix_seconds,"static_references_verified":references,"exact_records_verified":exact,"size_exception":r.size_exception}),
     )
 }
 
